@@ -6,14 +6,19 @@ import { TripOption } from "@/types/travel";
 export function useGenerateTrips(query: string) {
   const [trips, setTrips] = useState<TripOption[]>([]);
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [variation, setVariation] = useState(0);
 
   const generate = useCallback(
-    async (currentVariation: number) => {
+    async (currentVariation: number, isRefresh: boolean = false) => {
       if (!query.trim()) return;
 
-      setLoading(true);
+      if (isRefresh) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+      }
       setError(null);
 
       try {
@@ -43,6 +48,7 @@ export function useGenerateTrips(query: string) {
         );
       } finally {
         setLoading(false);
+        setRefreshing(false);
       }
     },
     [query]
@@ -57,8 +63,8 @@ export function useGenerateTrips(query: string) {
   const refresh = useCallback(() => {
     const nextVariation = variation + 1;
     setVariation(nextVariation);
-    generate(nextVariation);
+    generate(nextVariation, true);
   }, [variation, generate]);
 
-  return { trips, loading, error, refresh };
+  return { trips, loading, refreshing, error, refresh };
 }

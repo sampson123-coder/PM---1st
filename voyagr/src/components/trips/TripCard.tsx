@@ -25,6 +25,7 @@ export default function TripCard({ trip, index }: TripCardProps) {
       className="glass p-6 flex flex-col h-full"
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20, transition: { duration: 0.2 } }}
       transition={{
         duration: 0.5,
         delay: index * 0.15,
@@ -67,7 +68,7 @@ export default function TripCard({ trip, index }: TripCardProps) {
         {trip.carRental && <CarRentalSection carRental={trip.carRental} />}
       </div>
 
-      {/* Book All Button */}
+      {/* Book Buttons */}
       <div className="mt-6 pt-4 border-t border-white/5">
         <p className="text-xs text-muted mb-3 text-center">
           Total estimated: {formatPrice(trip.totalEstimatedPrice, trip.currency)}
@@ -77,16 +78,23 @@ export default function TripCard({ trip, index }: TripCardProps) {
             href={trip.flight.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-center py-2 px-3 rounded-lg glass glass-hover text-muted hover:text-foreground transition-colors"
+            className="text-xs text-center py-2.5 px-3 rounded-lg glass glass-hover text-muted hover:text-foreground transition-colors flex items-center justify-center gap-1.5"
           >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+            </svg>
             Book Flight
           </a>
           <a
             href={trip.hotel.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-center py-2 px-3 rounded-lg glass glass-hover text-muted hover:text-foreground transition-colors"
+            className="text-xs text-center py-2.5 px-3 rounded-lg glass glass-hover text-muted hover:text-foreground transition-colors flex items-center justify-center gap-1.5"
           >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z" />
+              <path d="M9 22v-4h6v4" />
+            </svg>
             Book Hotel
           </a>
         </div>
